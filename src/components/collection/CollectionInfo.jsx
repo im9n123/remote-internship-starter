@@ -13,7 +13,6 @@ export default function CollectionInfo() {
       const { data } = await axios.get(
         `https://remote-internship-api-production.up.railway.app/collection/${collectionId}`,
       );
-
       setHeaderInfo(data.data);
       setLoading(false);
     }
