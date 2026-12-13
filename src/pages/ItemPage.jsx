@@ -23,7 +23,6 @@ export default function ItemPage() {
       const { data } = await axios.get(
         `https://remote-internship-api-production.up.railway.app/item/${id}`,
       );
-      console.log(data);
       setItemData(data.data);
       setLoading(false);
     }

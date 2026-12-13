@@ -16,7 +16,6 @@ export default function RecommendedItems({ collectionId, currentItemId }) {
       const { data } = await axios.get(
         `https://remote-internship-api-production.up.railway.app/collection/${collectionId}`,
       );
-      console.log(data);
       setRecData(data.data.items);
       setLoading(false);
     }
