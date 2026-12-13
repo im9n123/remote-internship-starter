@@ -106,7 +106,7 @@ export default function CollectionItems({ collection }) {
             <div className="collection-items__body">
               {sortedPrices?.slice(0, visibleCards).map((item) => (
                 <div className="item-column" key={item.id}>
-                  <Link to={"/item"} className="item">
+                  <Link to={`/item/${item.itemId}`} className="item">
                     <figure className="item__img__wrapper">
                       <img src={item?.imageLink} alt="" className="item__img" />
                     </figure>
