@@ -1,42 +1,33 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import CollectionCards from "../collection/CollectionCards";
 
 export default function PopularCollections() {
+  const [collection, setCollection] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchCollection() {
+      const data = await axios.get(
+        "https://remote-internship-api-production.up.railway.app/popularCollections",
+      );
+
+      setCollection(data.data.data);
+
+      setLoading(false);
+    }
+
+    fetchCollection();
+  }, []);
+
   return (
-    <section id="popular-collections">
-      <div className="container">
-        <div className="row">
-          <h2 className="popular-collections__title">Popular Collections</h2>
-          <div className="popular-collections__body">
-            {new Array(6).fill(0).map((_, index) => (
-              <div className="collection-column">
-                <Link to="/collection" key={index} className="collection">
-                  <img
-                    src="https://i2c.seadn.io/collection/boredapeyachtclub/banner/3ddcabd06bb257af35f029b3c17163/e13ddcabd06bb257af35f029b3c17163.jpeg?w=2000"
-                    alt=""
-                    className="collection__img"
-                  />
-                  <div className="collection__info">
-                    <h3 className="collection__name">Bored Ape Kennel Club</h3>
-                    <div className="collection__stats">
-                      <div className="collection__stat">
-                        <span className="collection__stat__label">Floor</span>
-                        <span className="collection__stat__data">0.46 ETH</span>
-                      </div>
-                      <div className="collection__stat">
-                        <span className="collection__stat__label">
-                          Total Volume
-                        </span>
-                        <span className="collection__stat__data">281K ETH</span>
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+    <CollectionCards
+      title="Popular Collections"
+      loading={loading}
+      collection={collection}
+    />
   );
 }
