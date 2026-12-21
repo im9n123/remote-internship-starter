@@ -19,7 +19,6 @@ export default function UserPage() {
       const { data } = await axios.get(
         `https://remote-internship-api-production.up.railway.app/user/${id}`,
       );
-      console.log(data);
       setUserData(data.data);
       setItems(data.data.items);
       setLoading(false);
