@@ -38,6 +38,8 @@ export default function UserPage() {
   const skeletonCards = Array.from({ length: 12 });
   return (
     <>
+
+    
       {loading ? (
         <>
           <header id="user-header">
