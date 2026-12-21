@@ -3,7 +3,6 @@ import { faShoppingBag } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import TrendingCollection from "../assets/trending-collection.avif";
 import axios from "axios";
 import Skeleton from "../components/ui/Skeleton";
 
